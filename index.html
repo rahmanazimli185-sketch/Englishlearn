@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İngilis Dili Yol Xəritəsi — A2→B1</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080810;
+    --surface: #0f0f1c;
+    --surface2: #161628;
+    --border: #1e1e38;
+    --border2: #2a2a48;
+    --text: #e4e4f4;
+    --muted: #5a5a80;
+    --accent1: #7c6af7;
+    --accent2: #4fc3a1;
+    --accent3: #f4a261;
+    --accent4: #e76f51;
+    --w1: #7c6af7; --w2: #6a8af4; --w3: #4fc3a1; --w4: #45b7a0;
+    --w5: #f4a261; --w6: #e76f51; --w7: #c77dff; --w8: #a06af7;
+    --w9: #4fc3d4; --w10: #38b2ac; --w11: #f6c90e; --w12: #e8a838;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG TEXTURE */
+  body::before {
+    content:'';
+    position:fixed; inset:0; z-index:0;
+    background:
+      radial-gradient(ellipse 80% 50% at 10% 10%, rgba(124,106,247,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 80%, rgba(79,195,161,0.05) 0%, transparent 60%);
+    pointer-events:none;
+  }
+
+  .wrap { position:relative; z-index:1; max-width:900px; margin:0 auto; padding:0 20px 80px; }
+
+  /* HEADER */
+  header {
+    padding: 48px 0 32px;
+    text-align: center;
+    position: relative;
+  }
+  .badge {
+    display:inline-block;
+    font-family:'DM Mono', monospace;
+    font-size:10px; letter-spacing:3px; text-transform:uppercase;
+    color: var(--accent1);
+    border:1px solid rgba(124,106,247,0.3);
+    padding:5px 14px; border-radius:99px;
+    margin-bottom:20px;
+    background: rgba(124,106,247,0.06);
+  }
+  h1 {
+    font-family:'DM Serif Display', serif;
+    font-size:clamp(32px,6vw,52px);
+    font-weight:400;
+    line-height:1.1;
+    background: linear-gradient(135deg, #e4e4f4 30%, #7c6af7);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    margin-bottom:10px;
+  }
+  .subtitle { font-size:14px; color:var(--muted); letter-spacing:0.5px; }
+
+  /* PROGRESS HEADER */
+  .progress-bar-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius:20px;
+    padding:20px 28px;
+    margin: 28px 0 40px;
+    display:flex; align-items:center; gap:24px;
+  }
+  .progress-circle {
+    width:72px; height:72px; flex-shrink:0;
+    position:relative;
+  }
+  .progress-circle svg { width:100%; height:100%; transform:rotate(-90deg); }
+  .progress-circle .track { fill:none; stroke:var(--border2); stroke-width:5; }
+  .progress-circle .fill { fill:none; stroke:var(--accent1); stroke-width:5; stroke-linecap:round;
+    transition: stroke-dashoffset 0.8s cubic-bezier(.4,0,.2,1);
+  }
+  .pct-label {
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'DM Mono',monospace; font-size:14px; font-weight:500; color:var(--accent1);
+  }
+  .progress-info { flex:1; }
+  .progress-info h3 { font-size:15px; font-weight:500; margin-bottom:6px; }
+  .prog-bar {
+    height:6px; background:var(--border2); border-radius:99px; overflow:hidden; margin-bottom:8px;
+  }
+  .prog-bar-fill {
+    height:100%; border-radius:99px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    transition: width 0.8s cubic-bezier(.4,0,.2,1);
+  }
+  .prog-stats { display:flex; gap:20px; flex-wrap:wrap; }
+  .prog-stat { font-size:12px; color:var(--muted); }
+  .prog-stat strong { color:var(--text); font-weight:500; }
+
+  /* MONTH HEADER */
+  .month-header {
+    display:flex; align-items:center; gap:12px;
+    margin: 40px 0 16px;
+  }
+  .month-label {
+    font-family:'DM Mono', monospace; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--muted);
+  }
+  .month-line { flex:1; height:1px; background:var(--border); }
+  .month-title {
+    font-family:'DM Serif Display',serif; font-size:22px; font-weight:400;
+    color:var(--text);
+  }
+
+  /* WEEK CARD */
+  .week-card {
+    background: var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    margin-bottom:12px;
+    overflow:hidden;
+    transition: border-color 0.2s;
+  }
+  .week-card:hover { border-color:var(--border2); }
+  .week-card.expanded { border-color:var(--border2); }
+
+  .week-header {
+    padding:18px 22px;
+    cursor:pointer;
+    display:flex; align-items:center; gap:16px;
+    user-select:none;
+    transition: background 0.15s;
+  }
+  .week-header:hover { background: rgba(255,255,255,0.02); }
+
+  .week-num {
+    font-family:'DM Mono',monospace; font-size:11px;
+    color:var(--muted); letter-spacing:1px; flex-shrink:0;
+    width:36px;
+  }
+  .week-color-dot {
+    width:10px; height:10px; border-radius:99px; flex-shrink:0;
+  }
+  .week-topic { flex:1; }
+  .week-topic-main { font-size:15px; font-weight:500; color:var(--text); margin-bottom:2px; }
+  .week-topic-sub { font-size:12px; color:var(--muted); }
+  .week-meta { display:flex; gap:8px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end; }
+  .meta-chip {
+    font-size:10px; padding:3px 10px; border-radius:99px;
+    border:1px solid var(--border2); color:var(--muted);
+    font-family:'DM Mono',monospace;
+  }
+  .week-progress-mini {
+    width:50px; flex-shrink:0;
+    font-size:11px; color:var(--muted); text-align:right;
+    font-family:'DM Mono',monospace;
+  }
+  .chevron {
+    flex-shrink:0; font-size:16px; color:var(--muted);
+    transition:transform 0.3s; display:inline-block;
+  }
+  .week-card.expanded .chevron { transform:rotate(180deg); }
+
+  /* WEEK BODY */
+  .week-body {
+    display:none; padding:0 22px 22px;
+    border-top:1px solid var(--border);
+  }
+  .week-card.expanded .week-body { display:block; }
+
+  /* TABS */
+  .tabs {
+    display:flex; gap:0; margin:18px 0 16px;
+    border-bottom:1px solid var(--border);
+  }
+  .tab-btn {
+    padding:8px 16px; font-size:12px; font-family:'Outfit',sans-serif;
+    background:none; border:none; color:var(--muted); cursor:pointer;
+    border-bottom:2px solid transparent; margin-bottom:-1px;
+    transition:all 0.2s;
+  }
+  .tab-btn.active { color:var(--text); border-bottom-color:var(--accent1); }
+  .tab-btn:hover:not(.active) { color:var(--text); }
+
+  .tab-pane { display:none; }
+  .tab-pane.active { display:block; }
+
+  /* GRAMMAR SECTION */
+  .grammar-block {
+    background:var(--surface2); border:1px solid var(--border);
+    border-radius:12px; padding:16px; margin-bottom:12px;
+  }
+  .grammar-block h4 { font-size:13px; font-weight:600; color:var(--accent1); margin-bottom:8px; }
+  .grammar-block p { font-size:13px; color:var(--muted); line-height:1.7; }
+  .grammar-example {
+    font-family:'DM Mono',monospace; font-size:12px;
+    background:rgba(124,106,247,0.08); border-left:3px solid var(--accent1);
+    padding:8px 12px; border-radius:0 8px 8px 0; margin-top:8px;
+    color:var(--text);
+  }
+
+  /* VOCAB */
+  .vocab-grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:6px;
+  }
+  .vocab-item {
+    background:var(--surface2); border:1px solid var(--border);
+    border-radius:8px; padding:8px 12px;
+    display:flex; flex-direction:column; gap:2px;
+  }
+  .vocab-en { font-size:13px; font-weight:500; color:var(--text); }
+  .vocab-az { font-size:11px; color:var(--muted); }
+
+  /* RESOURCES */
+  .resource-list { display:flex; flex-direction:column; gap:8px; }
+  .resource-item {
+    background:var(--surface2); border:1px solid var(--border);
+    border-radius:10px; padding:12px 16px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .resource-icon { font-size:20px; flex-shrink:0; }
+  .resource-info { flex:1; }
+  .resource-name { font-size:13px; font-weight:500; color:var(--text); }
+  .resource-desc { font-size:11px; color:var(--muted); margin-top:2px; }
+  .resource-time {
+    font-family:'DM Mono',monospace; font-size:10px; color:var(--accent2);
+    background:rgba(79,195,161,0.1); padding:3px 8px; border-radius:99px; flex-shrink:0;
+  }
+
+  /* DAYS GRID */
+  .days-grid {
+    display:grid; grid-template-columns:repeat(7,1fr); gap:6px;
+    margin-bottom:12px;
+  }
+  .day-label-row {
+    display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-bottom:4px;
+  }
+  .day-label {
+    text-align:center; font-size:10px; color:var(--muted);
+    font-family:'DM Mono',monospace;
+  }
+  .day-btn {
+    aspect-ratio:1; border-radius:10px;
+    border:1px solid var(--border); background:var(--surface2);
+    cursor:pointer; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:2px;
+    transition:all 0.2s; position:relative;
+    font-family:'Outfit',sans-serif;
+  }
+  .day-btn:hover { border-color:var(--border2); background:rgba(255,255,255,0.04); }
+  .day-btn.done { border-color:var(--accent2); background:rgba(79,195,161,0.1); }
+  .day-btn.active-day { border-color:var(--accent1); background:rgba(124,106,247,0.1); }
+  .day-btn .day-n { font-size:11px; font-weight:500; color:var(--text); }
+  .day-btn .day-name { font-size:9px; color:var(--muted); }
+  .day-btn .done-icon { font-size:14px; }
+
+  /* DAY MODAL */
+  .day-modal-overlay {
+    display:none; position:fixed; inset:0; z-index:100;
+    background:rgba(8,8,16,0.85); backdrop-filter:blur(8px);
+    align-items:center; justify-content:center; padding:20px;
+  }
+  .day-modal-overlay.open { display:flex; }
+  .day-modal {
+    background:var(--surface);
+    border:1px solid var(--border2);
+    border-radius:20px; width:100%; max-width:520px;
+    max-height:90vh; overflow-y:auto;
+    animation: modalIn 0.25s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes modalIn {
+    from { opacity:0; transform:translateY(20px) scale(0.97); }
+    to   { opacity:1; transform:none; }
+  }
+  .modal-head {
+    padding:24px 24px 0;
+    display:flex; justify-content:space-between; align-items:flex-start;
+  }
+  .modal-close {
+    background:var(--surface2); border:1px solid var(--border);
+    color:var(--muted); border-radius:99px; width:32px; height:32px;
+    cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; transition:all 0.15s; font-family:'Outfit',sans-serif;
+  }
+  .modal-close:hover { color:var(--text); }
+  .modal-body { padding:20px 24px 24px; }
+
+  .modal-day-badge {
+    font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--accent1); margin-bottom:8px;
+  }
+  .modal-title { font-family:'DM Serif Display',serif; font-size:24px; margin-bottom:4px; }
+  .modal-sub { font-size:13px; color:var(--muted); margin-bottom:20px; }
+
+  .activity-list { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
+  .activity-item {
+    background:var(--surface2); border:1px solid var(--border);
+    border-radius:12px; padding:14px 16px;
+    display:flex; align-items:flex-start; gap:12px;
+  }
+  .activity-icon { font-size:22px; flex-shrink:0; margin-top:1px; }
+  .activity-info { flex:1; }
+  .activity-name { font-size:13px; font-weight:500; color:var(--text); margin-bottom:3px; }
+  .activity-detail { font-size:12px; color:var(--muted); line-height:1.6; }
+  .activity-time {
+    font-family:'DM Mono',monospace; font-size:11px; color:var(--accent2);
+    background:rgba(79,195,161,0.1); padding:3px 9px; border-radius:99px; flex-shrink:0;
+  }
+
+  .mark-done-btn {
+    width:100%; padding:14px; border-radius:12px;
+    border:none; cursor:pointer; font-size:14px; font-weight:500;
+    font-family:'Outfit',sans-serif; letter-spacing:0.3px;
+    transition:all 0.2s;
+    background: linear-gradient(135deg, var(--accent1), #5b4fd4);
+    color:#fff;
+  }
+  .mark-done-btn.done-state {
+    background: rgba(79,195,161,0.15);
+    border:1px solid var(--accent2); color:var(--accent2);
+  }
+  .mark-done-btn:hover { opacity:0.88; transform:translateY(-1px); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width:5px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:var(--border2); border-radius:99px; }
+
+  /* ANIMATE IN */
+  .week-card { animation: fadeUp 0.4s ease both; }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(16px); }
+    to   { opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="badge">A2 → B1 · 90 Gün · 12 Həftə</div>
+    <h1>İngilis Dili<br>Yol Xəritəsi</h1>
+    <p class="subtitle">Gündə 60 dəqiqə · Hər həftə yeni mövzu</p>
+  </header>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-circle">
+      <svg viewBox="0 0 72 72">
+        <circle class="track" cx="36" cy="36" r="30"/>
+        <circle class="fill" cx="36" cy="36" r="30"
+          stroke-dasharray="188.5"
+          stroke-dashoffset="188.5"
+          id="circleProgress"/>
+      </svg>
+      <div class="pct-label" id="pctLabel">0%</div>
+    </div>
+    <div class="progress-info">
+      <h3>Ümumi İrəliləyiş</h3>
+      <div class="prog-bar"><div class="prog-bar-fill" id="mainProgBar" style="width:0%"></div></div>
+      <div class="prog-stats">
+        <div class="prog-stat">Tamamlanan: <strong id="doneDays">0</strong> gün</div>
+        <div class="prog-stat">Qalan: <strong id="leftDays">90</strong> gün</div>
+        <div class="prog-stat">Həftə: <strong id="currentWeek">—</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="roadmap"></div>
+</div>
+
+<!-- DAY MODAL -->
+<div class="day-modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="day-modal" id="dayModal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-day-badge" id="mDayBadge"></div>
+        <div class="modal-title" id="mTitle"></div>
+        <div class="modal-sub" id="mSub"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="activity-list" id="mActivities"></div>
+      <button class="mark-done-btn" id="mDoneBtn" onclick="toggleDayDone()"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const weeks = [
+  {
+    n:1, color:'var(--w1)', month:1,
+    topic:'Özünütəqdimat',
+    sub:'Introducing Yourself',
+    grammar:'Present Simple — To Be (am/is/are)',
+    grammarDetail:'Özünü tanıtmaq üçün "I am", "She is", "We are" istifadə olunur. İngilis dilindəki ən əsas cümlə quruluşu: Subject + Verb + Object.',
+    grammarExample:'I am Anar. I am 25 years old. I am from Baku. She is a teacher.',
+    vocab:[
+      {en:'name',az:'ad'},{en:'age',az:'yaş'},{en:'city',az:'şəhər'},{en:'country',az:'ölkə'},
+      {en:'job',az:'iş/peşə'},{en:'student',az:'tələbə'},{en:'teacher',az:'müəllim'},
+      {en:'engineer',az:'mühəndis'},{en:'doctor',az:'həkim'},{en:'married',az:'evli'},
+      {en:'single',az:'subay'},{en:'hobby',az:'hobbi'},{en:'language',az:'dil'},
+      {en:'nationality',az:'milliyyət'},{en:'address',az:'ünvan'},{en:'phone number',az:'telefon nömrəsi'},
+      {en:'email',az:'e-poçt'},{en:'nice to meet you',az:'tanışlığımıza şadam'},
+      {en:'pleased',az:'məmnun'},{en:'introduce',az:'tanıtmaq'},
+      {en:'hello',az:'salam'},{en:'goodbye',az:'əlvida'},{en:'please',az:'zəhmət olmasa'},
+      {en:'thank you',az:'təşəkkür edirəm'},{en:'excuse me',az:'bağışlayın'},
+      {en:'sorry',az:'üzr istəyirəm'},{en:'yes / no',az:'bəli / xeyr'},
+      {en:'friend',az:'dost'},{en:'family',az:'ailə'},{en:'parents',az:'valideynlər'},
+      {en:'nationality',az:'milliyyət'},{en:'born',az:'doğulmaq'},
+      {en:'live',az:'yaşamaq'},{en:'work',az:'işləmək'},{en:'study',az:'oxumaq'},
+      {en:'speak',az:'danışmaq'},{en:'understand',az:'anlamaq'},{en:'learn',az:'öyrənmək'},
+      {en:'write',az:'yazmaq'},{en:'read',az:'oxumaq'},{en:'listen',az:'dinləmək'},
+      {en:'tall',az:'hündür'},{en:'short',az:'qısa/alçaq'},{en:'young',az:'gənc'},
+      {en:'old',az:'yaşlı'},{en:'smart',az:'ağıllı'},{en:'kind',az:'xeyirxah'},
+      {en:'busy',az:'məşğul'},{en:'free',az:'azad/boş'},{en:'happy',az:'xoşbəxt'},
+      {en:'favourite',az:'sevimli'},
+    ],
+    resources:[
+      {icon:'🎙️',name:'BBC 6 Minute English',desc:'"People and jobs" epizodu dinlə',time:'15 dəq'},
+      {icon:'🃏',name:'Anki',desc:'50 söz kartı əlavə et və məşq et',time:'15 dəq'},
+      {icon:'🤖',name:'Claude ilə danışıq',desc:'"Tell me about yourself" sualına cavab ver',time:'10 dəq'},
+      {icon:'📝',name:'British Council',desc:'A2 Introducing yourself — interaktiv tapşırıq',time:'10 dəq'},
+      {icon:'🎬',name:'YouTube: EnglishClass101',desc:'"Top 25 phrases" videosuna bax',time:'10 dəq'},
+    ],
+    days:[
+      {name:'B.e.',focus:'To Be + adın, şəhərin',tasks:['I am / You are / He is cümlələri yaz','5 tanışlıq cümləsi hazırla'],res:'BBC 6 Min English'},
+      {name:'Ç.a.',focus:'Peşə və milliyyət sözləri',tasks:['20 söz Anki-yə əlavə et','Peşəni izah edən 3 cümlə yaz'],res:'Anki'},
+      {name:'Çər.',focus:'Ailə haqqında danış',tasks:['My family is... cümlələri','British Council tapşırığı'],res:'British Council'},
+      {name:'C.a.',focus:'Hobbi və sevimli şeylər',tasks:['My hobby is... / I like...','Dinləmə: BBC podcast'],res:'BBC Podcast'},
+      {name:'Cüm.',focus:'Tam özüntəqdimat yaz',tasks:['150 söz özüntəqdimat yazısı','Claude-a göndər, düzəliş al'],res:'Claude'},
+      {name:'Şən.',focus:'Danışıq məşqi',tasks:['Özünü 2 dəq-lik audio kimi danış','Söz kartlarını təkrar et'],res:'Anki + Claude'},
+      {name:'Baz.',focus:'Həftənin təkrarı',tasks:['B1 quiz: British Council','Zəif sözləri müəyyən et'],res:'British Council'},
+    ]
+  },
+  {
+    n:2, color:'var(--w2)', month:1,
+    topic:'Ərzaq Alış-verişi',
+    sub:'Shopping for Groceries',
+    grammar:'Countable & Uncountable Nouns + some/any',
+    grammarDetail:'"Some" müsbət cümlələrdə, "any" sual və mənfi cümlələrdə işlənir. Sayılan: apples, eggs. Sayılmayan: milk, bread, water.',
+    grammarExample:'I need some milk. Do you have any eggs? There isn\'t any sugar. Can I have some bread?',
+    vocab:[
+      {en:'supermarket',az:'supermarket'},{en:'grocery store',az:'ərzaq mağazası'},
+      {en:'shopping list',az:'alış-veriş siyahısı'},{en:'price',az:'qiymət'},
+      {en:'cheap',az:'ucuz'},{en:'expensive',az:'baha'},{en:'discount',az:'endirim'},
+      {en:'receipt',az:'qəbz'},{en:'cash',az:'nağd pul'},{en:'credit card',az:'kredit kartı'},
+      {en:'bread',az:'çörək'},{en:'milk',az:'süd'},{en:'eggs',az:'yumurta'},
+      {en:'butter',az:'yağ'},{en:'cheese',az:'pendir'},{en:'yoghurt',az:'qatıq'},
+      {en:'meat',az:'ət'},{en:'chicken',az:'toyuq'},{en:'fish',az:'balıq'},
+      {en:'vegetables',az:'tərəvəz'},{en:'fruits',az:'meyvə'},{en:'apple',az:'alma'},
+      {en:'tomato',az:'pomidor'},{en:'potato',az:'kartof'},{en:'onion',az:'soğan'},
+      {en:'rice',az:'düyü'},{en:'pasta',az:'makaron'},{en:'sugar',az:'şəkər'},
+      {en:'salt',az:'duz'},{en:'oil',az:'yağ (bitki)'},{en:'water',az:'su'},
+      {en:'juice',az:'şirə'},{en:'bag',az:'çanta/torba'},{en:'aisle',az:'koridor'},
+      {en:'shelf',az:'rəf'},{en:'queue',az:'növbə'},{en:'cashier',az:'kassa işçisi'},
+      {en:'weigh',az:'çəkmək'},{en:'pack',az:'qablamaq'},{en:'choose',az:'seçmək'},
+      {en:'pay',az:'ödəmək'},{en:'buy',az:'almaq'},{en:'sell',az:'satmaq'},
+      {en:'fresh',az:'təzə'},{en:'frozen',az:'dondurulmuş'},{en:'organic',az:'üzvi'},
+      {en:'quantity',az:'miqdar'},{en:'kg / gram',az:'kq / qram'},{en:'litre',az:'litr'},
+    ],
+    resources:[
+      {icon:'🎙️',name:'BBC 6 Min English',desc:'"Going shopping" epizodunu dinlə',time:'15 dəq'},
+      {icon:'🃏',name:'Anki',desc:'50 ərzaq sözü kartı',time:'15 dəq'},
+      {icon:'📰',name:'News in Levels — Level 1',desc:'Sadə alış-veriş mətni oxu',time:'10 dəq'},
+      {icon:'🤖',name:'Claude ilə rol oyunu',desc:'Mağazada müştəri-satıcı dialoqu',time:'10 dəq'},
+      {icon:'🎬',name:'YouTube: Real English',desc:'Supermarket dialogue video',time:'10 dəq'},
+    ],
+    days:[
+      {name:'B.e.',focus:'Some / Any qrammatikası',tasks:['10 cümlə: some/any istifadə et','Anki: 20 yeni söz'],res:'BBC Podcast'},
+      {name:'Ç.a.',focus:'Mağazada dialoq',tasks:['Cashier ilə danışıq ssenarisi','Rol oyunu: Claude ilə'],res:'Claude'},
+      {name:'Çər.',focus:'Alış-veriş siyahısı',tasks:['İngiliscə shopping list yaz','Qiymətləri müqayisə et'],res:'Anki'},
+      {name:'C.a.',focus:'Sayılan/Sayılmayan',tasks:['10 countable + 10 uncountable noun','British Council testi'],res:'British Council'},
+      {name:'Cüm.',focus:'Dinləmə məşqi',tasks:['BBC Shopping podcast','Eşitdiklərini yaz (dictation)'],res:'BBC'},
+      {name:'Şən.',focus:'Yazı: alış-veriş təcrübəsi',tasks:['100 söz esse: "My last shopping trip"','Söz kartları təkrar'],res:'Claude'},
+      {name:'Baz.',focus:'Həftəlik test',tasks:['British Council A2 quiz','Zəif nöqtələri qeyd et'],res:'British Council'},
+    ]
+  },
+  {
+    n:3, color:'var(--w3)', month:1,
+    topic:'Yeməklər və Reseptlər',
+    sub:'Food & Cooking',
+    grammar:'Imperatives + Sequence Words (first, then, finally)',
+    grammarDetail:'Resept vermək üçün əmr forması işlənir: Cut, Add, Mix, Cook. Ardıcıllıq sözləri: First, Then, Next, After that, Finally.',
+    grammarExample:'First, boil the water. Then, add the pasta. Next, stir it. Finally, add salt and serve.',
+    vocab:[
+      {en:'recipe',az:'resept'},{en:'ingredient',az:'inqrediyent'},{en:'cook',az:'bişirmək'},
+      {en:'boil',az:'qaynamaq'},{en:'fry',az:'qızartmaq'},{en:'bake',az:'sobada bişirmək'},
+      {en:'grill',az:'qril etmək'},{en:'stir',az:'qarışdırmaq'},{en:'chop',az:'doğramaq'},
+      {en:'slice',az:'dilimləmək'},{en:'mix',az:'qarışdırmaq'},{en:'pour',az:'tökmək'},
+      {en:'add',az:'əlavə etmək'},{en:'serve',az:'süfrəyə vermək'},{en:'taste',az:'dadmaq'},
+      {en:'delicious',az:'çox dadlı'},{en:'spicy',az:'ədviyyatlı'},{en:'sweet',az:'şirin'},
+      {en:'sour',az:'turş'},{en:'salty',az:'duzlu'},{en:'bitter',az:'acı'},
+      {en:'soup',az:'şorba'},{en:'salad',az:'salat'},{en:'dessert',az:'desert'},
+      {en:'breakfast',az:'səhər yeməyi'},{en:'lunch',az:'nahar'},{en:'dinner',az:'şam yeməyi'},
+      {en:'snack',az:'yüngül qida'},{en:'portion',az:'porsiya'},{en:'restaurant',az:'restoran'},
+      {en:'menu',az:'menyu'},{en:'waiter',az:'ofisiant'},{en:'order',az:'sifariş'},
+      {en:'bill',az:'hesab'},{en:'tip',az:'tip/bəxşiş'},{en:'reservation',az:'rezervasiya'},
+      {en:'oven',az:'soba'},{en:'pan',az:'tava'},{en:'pot',az:'qazan'},
+      {en:'knife',az:'bıçaq'},{en:'fork',az:'çəngəl'},{en:'spoon',az:'qaşıq'},
+      {en:'plate',az:'boşqab'},{en:'bowl',az:'kasa'},{en:'cup',az:'fincan'},
+      {en:'glass',az:'stəkan'},{en:'napkin',az:'salfet'},{en:'tablecloth',az:'süfrə'},
+    ],
+    resources:[
+      {icon:'🎙️',name:'BBC 6 Min English',desc:'"Food and diet" epizodu',time:'15 dəq'},
+      {icon:'🃏',name:'Anki',desc:'50 yemək sözü',time:'15 dəq'},
+      {icon:'🤖',name:'Claude',desc:'Sevimli reseptini İngiliscə izah et',time:'10 dəq'},
+      {icon:'📺',name:'YouTube: Jamie Oliver',desc:'Sadə resept videosu izlə (subtitrlə)',time:'15 dəq'},
+      {icon:'📝',name:'British Council',desc:'Food vocabulary quiz',time:'5 dəq'},
+    ],
+    days:[
+      {name:'B.e.',focus:'Əmr forması (Imperatives)',tasks:['5 əmr cümləsi yaz','Bir resept imperativlə yaz'],res:'BBC Podcast'},
+      {name:'Ç.a.',focus:'Yemək adları',tasks:['30 yemək sözü Anki-yə əlavə et','Sevimli yeməyini izah et'],res:'Anki'},
+      {name:'Çər.',focus:'Restorandakı dialoq',tasks:['Sipariş vermə ssenarisi','Claude ilə məşq et'],res:'Claude'},
+      {name:'C.a.',focus:'Sequence words',tasks:['First/Then/Finally ilə resept yaz','Jamie Oliver video'],res:'YouTube'},
+      {name:'Cüm.',focus:'Dinləmə + mətni anlama',tasks:['BBC Food podcast','10 sual cavabla'],res:'BBC'},
+      {name:'Şən.',focus:'Yazı: sevimli yeməyim',tasks:['150 söz: My favourite dish','Reseptini İngiliscə yaz'],res:'Claude'},
+      {name:'Baz.',focus:'Həftəlik test + təkrar',tasks:['Food vocabulary quiz','Anki kartları gözdən keçir'],res:'British Council'},
+    ]
+  },
+  {
+    n:4, color:'var(--w4)', month:1,
+    topic:'Sağlamlıq və Xəstəliklər',
+    sub:'Health & Illnesses',
+    grammar:'Modal Verbs: should / shouldn\'t',
+    grammarDetail:'"Should" məsləhət vermək üçün işlənir. Müsbət: You should rest. Mənfi: You shouldn\'t eat junk food. Sual: Should I see a doctor?',
+    grammarExample:'You should drink more water. You shouldn\'t stay up late. Should I take this medicine?',
+    vocab:[
+      {en:'headache',az:'baş ağrısı'},{en:'stomachache',az:'qarın ağrısı'},{en:'fever',az:'qızdırma'},
+      {en:'cough',az:'öskürək'},{en:'cold',az:'soyuqdəymə'},{en:'flu',az:'qrip'},
+      {en:'sore throat',az:'boğaz ağrısı'},{en:'toothache',az:'diş ağrısı'},{en:'backache',az:'bel ağrısı'},
+      {en:'nausea',az:'ürəkbulanma'},{en:'dizzy',az:'başgicəllənmə'},{en:'tired',az:'yorğun'},
+      {en:'pain',az:'ağrı'},{en:'symptom',az:'simptom'},{en:'doctor',az:'həkim'},
+      {en:'nurse',az:'tibb bacısı'},{en:'hospital',az:'xəstəxana'},{en:'clinic',az:'klinika'},
+      {en:'appointment',az:'qeydiyyat/görüş'},{en:'prescription',az:'resept'},
+      {en:'medicine',az:'dərman'},{en:'tablet',az:'həb'},{en:'syrup',az:'şərab/şərbət'},
+      {en:'injection',az:'inyeksiya'},{en:'surgery',az:'əməliyyat'},
+      {en:'healthy',az:'sağlam'},{en:'unhealthy',az:'sağlam olmayan'},{en:'diet',az:'pəhriz'},
+      {en:'exercise',az:'idman/məşq'},{en:'rest',az:'istirahət'},{en:'sleep',az:'yuxu'},
+      {en:'stress',az:'stress'},{en:'blood pressure',az:'qan təzyiqi'},{en:'allergy',az:'allergiya'},
+      {en:'X-ray',az:'rentgen'},{en:'test',az:'analiz'},{en:'result',az:'nəticə'},
+      {en:'recover',az:'sağalmaq'},{en:'feel better',az:'özünü yaxşı hiss etmək'},
+      {en:'emergency',az:'təcili vəziyyət'},{en:'ambulance',az:'təcili yardım'},
+      {en:'pharmacy',az:'aptek'},{en:'dose',az:'doza'},{en:'swallow',az:'udmaq'},
+      {en:'bandage',az:'sarğı'},{en:'wound',az:'yara'},{en:'broken',az:'sınıq'},
+      {en:'sprain',az:'burxulma'},{en:'insurance',az:'sığorta'},
+    ],
+    resources:[
+      {icon:'🎙️',name:'BBC 6 Min English',desc:'"How to stay healthy" epizodu',time:'15 dəq'},
+      {icon:'🃏',name:'Anki',desc:'50 sağlamlıq termini',time:'15 dəq'},
+      {icon:'🤖',name:'Claude',desc:'Həkimlə dialoq məşqi: "What\'s wrong with you?"',time:'10 dəq'},
+      {icon:'📝',name:'British Council',desc:'Health vocabulary tapşırıqları',time:'10 dəq'},
+      {icon:'📰',name:'News in Levels',desc:'Sağlamlıq mövzusunda xəbər oxu',time:'10 dəq'},
+    ],
+    days:[
+      {name:'B.e.',focus:'Should / shouldn\'t',tasks:['10 məsləhət cümləsi yaz','Sağlam həyat üçün tövsiyələr'],res:'BBC Podcast'},
+      {name:'Ç.a.',focus:'Xəstəlik sözləri',tasks:['30 simptom sözü öyrən','Bədən üzvlərini adlandır'],res:'Anki'},
+      {name:'Çər.',focus:'Həkimlə görüş dialoqu',tasks:['Rol oyunu: patient + doctor','Claude ilə məşq et'],res:'Claude'},
+      {name:'C.a.',focus:'Sağlam həyat tərzi',tasks:['5 sağlam/sağlamsız adət müqayisəsi','British Council quiz'],res:'British Council'},
+      {name:'Cüm.',focus:'Dinləmə məşqi',tasks:['BBC Health podcast','Eşitdiklərindən 5 əsas məlumat yaz'],res:'BBC'},
+      {name:'Şən.',focus:'Yazı: sağlam həyat',tasks:['150 söz: "How to stay healthy"','Should/shouldn\'t istifadə et'],res:'Claude'},
+      {name:'Baz.',focus:'Həftəlik test',tasks:['1-4-cü həftə sözlərini təkrar et','British Council testi'],res:'British Council'},
+    ]
+  },
+  {
+    n:5, color:'var(--w5)', month:2,
+    topic:'Səyahət və Nəqliyyat',
+    sub:'Travel & Transport',
+    grammar:'Past Simple — Regular & Irregular Verbs',
+    grammarDetail:'Keçmiş zaman hadisələr haqqında danışmaq üçün. Düzgün fellər: -ed əlavəsi alır. Qeyri-düzgün fellər: go→went, take→took, buy→bought.',
+    grammarExample:'I went to Istanbul last month. We took the train. I bought souvenirs. It was amazing!',
+    vocab:[
+      {en:'airport',az:'hava limanı'},{en:'train station',az:'dəmir yolu stansiyası'},
+      {en:'bus stop',az:'avtobus dayanacağı'},{en:'ticket',az:'bilet'},{en:'passport',az:'pasport'},
+      {en:'visa',az:'viza'},{en:'boarding pass',az:'boarding pass'},{en:'luggage',az:'baqaj'},
+      {en:'suitcase',az:'çamadan'},{en:'customs',az:'gömrük'},{en:'departure',az:'uçuş/yola düşmə'},
+      {en:'arrival',az:'gəliş'},{en:'delay',az:'gecikmə'},{en:'platform',az:'platforma'},
+      {en:'seat',az:'yer'},{en:'window seat',az:'pəncərə yanı yer'},{en:'aisle seat',az:'koridor yanı yer'},
+      {en:'flight',az:'uçuş'},{en:'pilot',az:'pilot'},{en:'cabin crew',az:'ekipaj'},
+      {en:'hotel',az:'otel'},{en:'hostel',az:'hostel'},{en:'check in',az:'qeydiyyat'},
+      {en:'check out',az:'çıxış'},{en:'reservation',az:'rezervasiya'},{en:'receptionist',az:'resepsionist'},
+      {en:'single room',az:'tək otaq'},{en:'double room',az:'ikiqat otaq'},
+      {en:'map',az:'xəritə'},{en:'tourist',az:'turist'},{en:'guide',az:'bələdçi'},
+      {en:'monument',az:'abidə'},{en:'museum',az:'muzey'},{en:'souvenir',az:'suvenir'},
+      {en:'exchange rate',az:'məzənnə'},{en:'currency',az:'valyuta'},{en:'ATM',az:'bankomat'},
+      {en:'lost',az:'itmiş/yolu azmış'},{en:'direction',az:'istiqamət'},{en:'straight',az:'düz'},
+      {en:'turn left/right',az:'sola/sağa dön'},{en:'bridge',az:'körpü'},{en:'roundabout',az:'dairəvi qovşaq'},
+      {en:'taxi',az:'taksi'},{en:'subway',az:'metro'},{en:'ferry',az:'bərə'},
+      {en:'journey',az:'yolçuluq'},{en:'trip',az:'gəzinti'},{en:'adventure',az:'macəra'},
+      {en:'book',az:'rezerv etmək'},{en:'cancel',az:'ləğv etmək'},
+    ],
+    resources:[
+      {icon:'🎙️',name:'BBC 6 Min English',desc:'"Travel" mövzusunu dinlə',time:'15 dəq'},
+      {icon:'🃏',name:'Anki',desc:'50 səyahət sözü',time:'15 dəq'},
+      {icon:'🤖',name:'Claude',desc:'Keçən bir səyahətini İngiliscə anlat',time:'10 dəq'},
+      {icon:'📰',name:'News in Levels',desc:'Turizm xəbərini oxu (Level 2)',time:'10 dəq'},
+      {icon:'🎬',name:'YouTube: English with Lucy',desc:'Travel vocabulary video',time:'10 dəq'},
+    ],
+    days:[
+      {name:'B.e.',focus:'Past Simple — düzgün fellər',tasks:['10 -ed feil cümləsi yaz','Keçən həftəni anlat'],res:'BBC'},
+      {name:'Ç.a.',focus:'Past Simple — qeyri-düzgün fellər',tasks:['20 irregular verb əzbərlə','go/take/buy/see istifadə et'],res:'Anki'},
+      {name:'Çər.',focus:'Hava limanında dialoq',tasks:['Check-in ssenarisi','Claude ilə rol oyunu'],res:'Claude'},
+      {name:'C.a.',focus:'Otel rezervasiyası',tasks:['Otel rezervasiya emaili yaz','British Council: Travel quiz'],res:'British Council'},
+      {name:'Cüm.',focus:'Dinləmə: səyahət hekayəsi',tasks:['BBC Travel podcast','5 əsas məlumat çıxar'],res:'BBC'},
+      {name:'Şən.',focus:'Yazı: səyahət hekayəsi',tasks:['200 söz: "My last trip"','Past Simple istifadə et'],res:'Claude'},
+      {name:'Baz.',focus:'Həftəlik test',tasks:['Irregular verbs quiz','Səyahət söz kartları'],res:'Anki'},
+    ]
+  },
+  {
+    n:6, color:'var(--w6)', month:2,
+    topic:'Məktəb və Təhsil',
+    sub:'School & Education',
+    grammar:'Present Perfect — Have/Has + Past Participle',
+    grammarDetail:'Present Perfect keçmişdə baş vermiş, amma indiki zamana bağlı olan hadisələr üçün. Ever/never/already/yet/just ilə çox istifadə olunur.',
+    grammarExample:'I have studied English for 2 years. Have you ever been to London? She has already finished her homework.',
+    vocab:[
+      {en:'school',az:'məktəb'},{en:'university',az:'universitet'},{en:'college',az:'kollec'},
+      {en:'classroom',az:'sinif otağı'},{en:'library',az:'kitabxana'},{en:'laboratory',az:'laboratoriya'},
+      {en:'student',az:'tələbə'},{en:'teacher',az:'müəllim'},{en:'professor',az:'professor'},
+      {en:'principal',az:'direktor'},{en:'headmaster',az:'məktəb direktoru'},
+      {en:'subject',az:'fənn'},{en:'lesson',az:'dərs'},{en:'homework',az:'ev tapşırığı'},
+      {en:'exam',az:'imtahan'},{en:'test',az:'test'},{en:'grade',az:'qiymət'},
+      {en:'pass',az:'keçmək'},{en:'fail',az:'kəsilmək'},{en:'degree',az:'dərəcə/diplom'},
+      {en:'graduation',az:'məzuniyyət'},{en:'scholarship',az:'təqaüd'},
+      {en:'mathematics',az:'riyaziyyat'},{en:'science',az:'elm'},{en:'history',az:'tarix'},
+      {en:'geography',az:'coğrafiya'},{en:'literature',az:'ədəbiyyat'},{en:'art',az:'incəsənət'},
+      {en:'physical education',az:'bədən tərbiyəsi'},{en:'music',az:'musiqi'},
+      {en:'notebook',az:'dəftər'},{en:'textbook',az:'dərslik'},{en:'pen',az:'qələm'},
+      {en:'pencil',az:'karandaş'},{en:'ruler',az:'xətkeş'},{en:'calculator',az:'kalkulyator'},
+      {en:'backpack',az:'çanta'},{en:'uniform',az:'forma'},{en:'diploma',az:'diplom'},
+      {en:'curriculum',az:'proqram'},{en:'semester',az:'semestr'},{en:'term',az:'dövr'},
+      {en:'lecture',az:'mühazirə'},{en:'seminar',az:'seminar'},{en:'assignment',az:'tapşırıq'},
+      {en:'research',az:'tədqiqat'},{en:'project',az:'layihə'},{en:'presentation',az:'təqdimat'},
+      {en:'certificate',az:'sertifikat'},{en:'skill',az:'bacarıq'},{en:'knowledge',az:'bilik'},
+    ],
+    resources:[
+      {icon:'🎙️',name:'BBC 6 Min English',desc:'"Education" epizodu',time:'15 dəq'},
+      {icon:'🃏',name:'Anki',desc:'50 təhsil sözü',time:'15 dəq'},
+      {icon:'🤖',name:'Claude',desc:'Təhsil həyatın haqqında danış (Present Perfect)',time:'10 dəq'},
+      {icon:'📝',name:'British Council',desc:'Present Perfect interaktiv tapşırıqlar',time:'10 dəq'},
+      {icon:'📰',name:'News in Levels',desc:'Təhsil mövzusu: Level 2',time:'10 dəq'},
+    ],
+    days:[
+      {name:'B.e.',focus:'Present Perfect — giriş',tasks:['Have/has + past participle','5 cümlə: I have studied...'],res:'BBC'},
+      {name:'Ç.a.',focus:'Ever / Never',tasks:['Have you ever...? sualları','5 sual + cavab yaz'],res:'British Council'},
+      {name:'Çər.',focus:'Already / Yet / Just',tasks:['10 cümlə: already/yet/just','Anki: 25 yeni söz'],res:'Anki'},
+      {name:'C.a.',focus:'Məktəb mövzusu dialoqu',tasks:['Dərslərin haqqında danış','Claude ilə söhbət'],res:'Claude'},
+      {name:'Cüm.',focus:'Dinləmə',tasks:['BBC Education podcast','Present Perfect cümlələri tap'],res:'BBC'},
+      {name:'Şən.',focus:'Yazı: Təhsil həyatım',tasks:['200 söz: "My educational journey"','Present Perfect istifadə et'],res:'Claude'},
+      {name:'Baz.',focus:'Test',tasks:['British Council Present Perfect quiz','Zəif nöqtələri müəyyən et'],res:'British Council'},
+    ]
+  },
+  {
+    n:7, color:'var(--w7)', month:2,
+    topic:'İş Həyatı və Karyera',
+    sub:'Work & Career',
+    grammar:'Comparative & Superlative Adjectives',
+    grammarDetail:'Müqayisə dərəcəsi: adj + -er / more + adj. Üstünlük dərəcəsi: the + adj + -est / the most + adj. Short: bigger, taller. Long: more interesting, the most important.',
+    grammarExample:'My job is more interesting than his. She is the best employee. This salary is higher than before.',
+    vocab:[
+      {en:'job',az:'iş'},{en:'career',az:'karyera'},{en:'profession',az:'peşə'},
+      {en:'office',az:'ofis'},{en:'meeting',az:'görüş'},{en:'deadline',az:'son tarix'},
+      {en:'salary',az:'maaş'},{en:'promotion',az:'yüksəliş'},{en:'interview',az:'müsahibə'},
+      {en:'CV / resume',az:'CV / özəngitəqdim'},{en:'application',az:'müraciət'},
+      {en:'employer',az:'işəgötürən'},{en:'employee',az:'işçi'},{en:'colleague',az:'iş yoldaşı'},
+      {en:'manager',az:'menecer'},{en:'boss',az:'müdir'},{en:'team',az:'komanda'},
+      {en:'department',az:'şöbə'},{en:'experience',az:'təcrübə'},{en:'skill',az:'bacarıq'},
+      {en:'qualification',az:'ixtisas'},{en:'part-time',az:'yarım iş günü'},{en:'full-time',az:'tam iş günü'},
+      {en:'overtime',az:'əlavə iş saatı'},{en:'break',az:'fasilə'},{en:'retire',az:'təqaüdə çıxmaq'},
+      {en:'resign',az:'istefa vermək'},{en:'hire',az:'işə götürmək'},{en:'fire',az:'işdən çıxarmaq'},
+      {en:'freelance',az:'sərbəst iş'},{en:'remote work',az:'uzaqdan iş'},{en:'commute',az:'işə gediş-gəliş'},
+      {en:'productive',az:'məhsuldar'},{en:'efficient',az:'səmərəli'},{en:'creative',az:'yaradıcı'},
+      {en:'ambitious',az:'məqsədyönlü'},{en:'reliable',az:'etibarlı'},{en:'flexible',az:'çevik'},
+      {en:'project',az:'layihə'},{en:'goal',az:'hədəf'},{en:'achievement',az:'nailiyyət'},
+      {en:'responsibility',az:'məsuliyyət'},{en:'pressure',az:'təzyiq'},{en:'teamwork',az:'komanda işi'},
+      {en:'negotiate',az:'danışıqlar aparmaq'},{en:'present',az:'təqdim etmək'},
+      {en:'report',az:'hesabat'},{en:'feedback',az:'rəy'},{en:'training',az:'təlim'},
+    ],
+    resources:[
+      {icon:'🎙️',name:'BBC 6 Min English',desc:'"Work and jobs" epizodu',time:'15 dəq'},
+      {icon:'🃏',name:'Anki',desc:'50 iş sözü',time:'15 dəq'},
+      {icon:'🤖',name:'Claude',desc:'CV yazmaq + müsahibə sualları məşqi',time:'10 dəq'},
+      {icon:'📝',name:'British Council',desc:'Job interview vocabulary',time:'10 dəq'},
+      {icon:'🎬',name:'YouTube: Business English Pod',desc:'Interview skills video',time:'10 dəq'},
+    ],
+    days:[
+      {name:'B.e.',focus:'Comparative adjectives',tasks:['10 müqayisə cümləsi','İşlər arasında müqayisə'],res:'BBC'},
+      {name:'Ç.a.',focus:'Superlative adjectives',tasks:['the best/most important...','Şirkətlər müqayisəsi'],res:'Anki'},
+      {name:'Çər.',focus:'Müsahibə sualları',tasks:['10 klassik sual + cavab','Claude ilə mock interview'],res:'Claude'},
+      {name:'C.a.',focus:'CV yazma',tasks:['Sadə CV English-də yaz','Experience + Skills bölməsi'],res:'Claude'},
+      {name:'Cüm.',focus:'Dinləmə',tasks:['BBC Work podcast','5 əsas fikir qeyd et'],res:'BBC'},
+      {name:'Şən.',focus:'Yazı: ideal iş',tasks:['150 söz: "My ideal job"','Comparative istifadə et'],res:'Claude'},
+      {name:'Baz.',focus:'Test',tasks:['Work vocabulary quiz','Comparative/superlative test'],res:'British Council'},
+    ]
+  },
+  {
+    n:8, color:'var(--w8)', month:2,
+    topic:'Texnologiya və İnternet',
+    sub:'Technology & Internet',
+    grammar:'Future Tense: will + Predictions / going to + Plans',
+    grammarDetail:'"Will" ani qərar və proqnozlar üçün. "Going to" əvvəlcədən planlanmış şeylər üçün. I think + will. I plan to / I\'m going to.',
+    grammarExample:'I think AI will change everything. I\'m going to learn coding next year. Technology will make life easier.',
+    vocab:[
+      {en:'smartphone',az:'smartfon'},{en:'laptop',az:'noutbuk'},{en:'tablet',az:'planşet'},
+      {en:'screen',az:'ekran'},{en:'keyboard',az:'klaviatura'},{en:'mouse',az:'siçan'},
+      {en:'internet',az:'internet'},{en:'WiFi',az:'WiFi'},{en:'password',az:'şifrə'},
+      {en:'download',az:'yükləmək'},{en:'upload',az:'yükləmək (serverə)'},{en:'update',az:'yeniləmək'},
+      {en:'app',az:'tətbiq'},{en:'website',az:'sayt'},{en:'browser',az:'brauzer'},
+      {en:'search engine',az:'axtarış mühərriki'},{en:'social media',az:'sosial media'},
+      {en:'email',az:'elektron poçt'},{en:'message',az:'mesaj'},{en:'video call',az:'video zəng'},
+      {en:'artificial intelligence',az:'süni intellekt'},{en:'robot',az:'robot'},
+      {en:'software',az:'proqram'},{en:'hardware',az:'avadanlıq'},{en:'data',az:'məlumat'},
+      {en:'cloud',az:'bulud'},{en:'storage',az:'yaddaş'},{en:'backup',az:'ehtiyat nüsxə'},
+      {en:'virus',az:'virus'},{en:'hack',az:'sındırmaq'},{en:'privacy',az:'məxfilik'},
+      {en:'digital',az:'rəqəmsal'},{en:'online',az:'onlayn'},{en:'offline',az:'oflayn'},
+      {en:'screen time',az:'ekran vaxtı'},{en:'notification',az:'bildiriş'},{en:'battery',az:'batareya'},
+      {en:'charge',az:'şarj etmək'},{en:'connect',az:'qoşulmaq'},{en:'disconnect',az:'ayırmaq'},
+      {en:'share',az:'paylaşmaq'},{en:'like',az:'bəyənmək'},{en:'comment',az:'şərh etmək'},
+      {en:'stream',az:'canlı yayım'},{en:'podcast',az:'podcast'},{en:'blog',az:'bloq'},
+      {en:'username',az:'istifadəçi adı'},{en:'profile',az:'profil'},{en:'follow',az:'izləmək'},
+      {en:'subscription',az:'abunəlik'},{en:'cryptocurrency',az:'kriptovalyuta'},
+    ],
+    resources:[
+      {icon:'🎙️',name:'BBC 6 Min English',desc:'"Technology" epizodu dinlə',time:'15 dəq'},
+      {icon:'🃏',name:'Anki',desc:'50 texnologiya sözü',time:'15 dəq'},
+      {icon:'🤖',name:'Claude',desc:'Gələcək texnologiyalar haqqında danış (will)',time:'10 dəq'},
+      {icon:'📰',name:'News in Levels',desc:'Tech news — Level 2',time:'10 dəq'},
+      {icon:'📝',name:'British Council',desc:'Future tense tapşırıqları',time:'10 dəq'},
+    ],
+    days:[
+      {name:'B.e.',focus:'Will — proqnozlar',tasks:['10 proqnoz cümləsi yaz','Texnologiyanın gələcəyi haqqında'],res:'BBC'},
+      {name:'Ç.a.',focus:'Going to — planlar',tasks:['Bu həftəki planlarını yaz','I\'m going to... 5 cümlə'],res:'Anki'},
+      {name:'Çər.',focus:'Tech vocabulary',tasks:['30 yeni söz Anki-yə əlavə et','Sevimli tətbiqini izah et'],res:'Claude'},
+      {name:'C.a.',focus:'Will vs Going to',tasks:['British Council tapşırığı','10 cümlə: doğru formanı seç'],res:'British Council'},
+      {name:'Cüm.',focus:'Dinləmə',tasks:['BBC Tech podcast','Futur felləri qeyd et'],res:'BBC'},
+      {name:'Şən.',focus:'Yazı: Texnologiyanın gələcəyi',tasks:['200 söz esse','Will + Going to istifadə et'],res:'Claude'},
+      {name:'Baz.',focus:'Test + Ay 2 təkrarı',tasks:['Bütün Ay 2 sözlərini gözdən keçir','British Council B1 test'],res:'British Council'},
+    ]
+  },
+  {
+    n:9, color:'var(--w9)', month:3,
+    topic:'Əyləncə və Mədəniyyət',
+    sub:'Entertainment & Culture',
+    grammar:'Passive Voice — Present & Past Simple',
+    grammarDetail:'Passiv: Object + be + past participle. Kimdən baş verdiyini bilmiriksə və ya vacib deyilsə işlənir. Present: is made, are sold. Past: was built, were invited.',
+    grammarExample:'This film was directed by Nolan. Tickets are sold online. The museum was built in 1850.',
+    vocab:[
+      {en:'cinema',az:'kino'},{en:'theatre',az:'teatr'},{en:'concert',az:'konsert'},
+      {en:'exhibition',az:'sərgi'},{en:'festival',az:'festival'},{en:'gallery',az:'qalerya'},
+      {en:'actor',az:'aktyor'},{en:'actress',az:'aktrisa'},{en:'director',az:'rejissor'},
+      {en:'musician',az:'musiqiçi'},{en:'singer',az:'müğənni'},{en:'band',az:'qrup'},
+      {en:'album',az:'albom'},{en:'track',az:'mahnı'},{en:'lyrics',az:'sözlər'},
+      {en:'genre',az:'janr'},{en:'comedy',az:'komediya'},{en:'drama',az:'dram'},
+      {en:'horror',az:'dəhşət filmi'},{en:'documentary',az:'sənədli film'},
+      {en:'animation',az:'cizgi filmi'},{en:'series',az:'serial'},{en:'episode',az:'epizod'},
+      {en:'subtitles',az:'subtitrlar'},{en:'dubbed',az:'dublyajlı'},{en:'premiere',az:'premyera'},
+      {en:'review',az:'rəy'},{en:'rating',az:'reytinq'},{en:'award',az:'mükafat'},
+      {en:'culture',az:'mədəniyyət'},{en:'tradition',az:'ənənə'},{en:'custom',az:'adət'},
+      {en:'art',az:'sənət'},{en:'painting',az:'rəsm'},{en:'sculpture',az:'heykəl'},
+      {en:'architecture',az:'memarlıq'},{en:'literature',az:'ədəbiyyat'},{en:'novel',az:'roman'},
+      {en:'poetry',az:'şeir'},{en:'playwright',az:'dramaturq'},{en:'composer',az:'bəstəkar'},
+      {en:'performance',az:'çıxış/ifadə'},{en:'audience',az:'tamaşaçı'},{en:'applause',az:'alqış'},
+      {en:'stage',az:'səhnə'},{en:'screen',az:'ekran'},{en:'script',az:'ssenari'},
+      {en:'costume',az:'kostyum'},{en:'special effects',az:'xüsusi effektlər'},
+      {en:'streaming',az:'onlayn izləmə'},{en:'subscription',az:'abunəlik'},
+    ],
+    resources:[
+      {icon:'🎙️',name:'BBC 6 Min English',desc:'"Art and culture" epizodu',time:'15 dəq'},
+      {icon:'🃏',name:'Anki',desc:'50 əyləncə sözü',time:'15 dəq'},
+      {icon:'🤖',name:'Claude',desc:'Sevimli filmini passive voice ilə izah et',time:'10 dəq'},
+      {icon:'🎬',name:'YouTube: Subtitrlə izlə',desc:'Sevimli serialının 1 epizodu (subtitrlə)',time:'20 dəq'},
+      {icon:'📝',name:'British Council',desc:'Passive voice tapşırıqları',time:'10 dəq'},
+    ],
+    days:[
+      {name:'B.e.',focus:'Passive — Present Simple',tasks:['is/are + past participle','10 cümlə: mədəniyyət mövzusunda'],res:'BBC'},
+      {name:'Ç.a.',focus:'Passive — Past Simple',tasks:['was/were + past participle','Film/sənət əsəri haqqında yaz'],res:'Anki'},
+      {name:'Çər.',focus:'Əyləncə sözləri',tasks:['30 yeni söz','Sevimli serialını izah et'],res:'Claude'},
+      {name:'C.a.',focus:'Film tənqidi',tasks:['Passive ilə film tənqidi yaz','British Council tapşırığı'],res:'British Council'},
+      {name:'Cüm.',focus:'Subtitrlə izlə',tasks:['20 dəq serial izlə','Anlamadığın 10 sözü yaz'],res:'YouTube'},
+      {name:'Şən.',focus:'Yazı: sevimli film',tasks:['200 söz: film tənqidi','Passive voice istifadə et'],res:'Claude'},
+      {name:'Baz.',focus:'Test',tasks:['Passive voice quiz','Söz kartları təkrar'],res:'British Council'},
+    ]
+  },
+  {
+    n:10, color:'var(--w10)', month:3,
+    topic:'Təbiət və Ətraf Mühit',
+    sub:'Nature & Environment',
+    grammar:'Conditional Type 1 — If + Present, will + infinitive',
+    grammarDetail:'Gerçək şərt cümləsi: əgər bir şey baş versə, nəticəsi nə olar. "If" ilə Present Simple, əsas cümlədə will işlənir.',
+    grammarExample:'If we don\'t recycle, we will damage the planet. If temperatures rise, ice will melt. If you plant trees, air will be cleaner.',
+    vocab:[
+      {en:'nature',az:'təbiət'},{en:'environment',az:'ətraf mühit'},{en:'climate',az:'iqlim'},
+      {en:'weather',az:'hava'},{en:'temperature',az:'temperatur'},{en:'season',az:'mövsüm'},
+      {en:'spring',az:'yaz'},{en:'summer',az:'yay'},{en:'autumn',az:'payız'},{en:'winter',az:'qış'},
+      {en:'rain',az:'yağış'},{en:'snow',az:'qar'},{en:'wind',az:'külək'},{en:'storm',az:'fırtına'},
+      {en:'earthquake',az:'zəlzələ'},{en:'flood',az:'daşqın'},{en:'drought',az:'quraqlıq'},
+      {en:'forest',az:'meşə'},{en:'desert',az:'səhra'},{en:'ocean',az:'okean'},{en:'river',az:'çay'},
+      {en:'mountain',az:'dağ'},{en:'valley',az:'dərə'},{en:'island',az:'ada'},{en:'beach',az:'çimərlik'},
+      {en:'pollution',az:'çirklənmə'},{en:'global warming',az:'qlobal istiləşmə'},
+      {en:'greenhouse gas',az:'istilik effekti qazı'},{en:'carbon footprint',az:'karbon izi'},
+      {en:'recycle',az:'təkrar emal etmək'},{en:'renewable energy',az:'bərpa olunan enerji'},
+      {en:'solar panel',az:'günəş paneli'},{en:'wind turbine',az:'külək turbini'},
+      {en:'deforestation',az:'meşənin qırılması'},{en:'endangered species',az:'nəsli kəsilən növlər'},
+      {en:'biodiversity',az:'bioloji müxtəliflık'},{en:'ecosystem',az:'ekosistem'},
+      {en:'plant',az:'bitki'},{en:'animal',az:'heyvan'},{en:'wildlife',az:'vəhşi təbiət'},
+      {en:'protect',az:'qorumaq'},{en:'conserve',az:'mühafizə etmək'},{en:'save',az:'xilas etmək'},
+      {en:'sustainable',az:'davamlı'},{en:'organic',az:'üzvi'},{en:'natural',az:'təbii'},
+      {en:'habitat',az:'yaşayış mühiti'},{en:'extinct',az:'nəsli kəsilmiş'},{en:'survive',az:'sağ qalmaq'},
+      {en:'atmosphere',az:'atmosfer'},{en:'ozone layer',az:'ozon təbəqəsi'},
+    ],
+    resources:[
+      {icon:'🎙️',name:'BBC 6 Min English',desc:'"Climate change" epizodu',time:'15 dəq'},
+      {icon:'🃏',name:'Anki',desc:'50 ətraf mühit sözü',time:'15 dəq'},
+      {icon:'🤖',name:'Claude',desc:'Conditional 1 ilə ekoloji problemlər haqqında danış',time:'10 dəq'},
+      {icon:'📰',name:'News in Levels',desc:'Environment news — Level 2-3',time:'10 dəq'},
+      {icon:'📝',name:'British Council',desc:'Conditional Type 1 tapşırıqları',time:'10 dəq'},
+    ],
+    days:[
+      {name:'B.e.',focus:'Conditional Type 1 — giriş',tasks:['If + Present → will','10 şərt cümləsi: ekoloji mövzu'],res:'BBC'},
+      {name:'Ç.a.',focus:'Ətraf mühit sözləri',tasks:['30 yeni söz öyrən','Ekoloji problem seç, izah et'],res:'Anki'},
+      {name:'Çər.',focus:'Müzakirə: iqlim dəyişikliyi',tasks:['Claude ilə debate məşqi','If we don\'t act... strukturu'],res:'Claude'},
+      {name:'C.a.',focus:'Conditional + Nature vocab',tasks:['British Council tapşırığı','5 şərt cümləsi: təbiəti qorumaq'],res:'British Council'},
+      {name:'Cüm.',focus:'Dinləmə',tasks:['BBC Climate podcast','Conditional cümlələri tap'],res:'BBC'},
+      {name:'Şən.',focus:'Yazı: ekoloji esse',tasks:['200 söz: "How can we save our planet?"','Conditional Type 1 istifadə et'],res:'Claude'},
+      {name:'Baz.',focus:'Test',tasks:['Conditional quiz','Nature vocabulary test'],res:'British Council'},
+    ]
+  },
+  {
+    n:11, color:'var(--w11)', month:3,
+    topic:'Gündəlik Həyat Rutinləri',
+    sub:'Daily Life & Routines',
+    grammar:'Present Simple + Frequency Adverbs + Although/However/Because',
+    grammarDetail:'Adverbs: always, usually, often, sometimes, rarely, never. Connecting words: Although (baxmayaraq ki), However (bununla belə), Because (çünki).',
+    grammarExample:'I usually wake up at 7. Although I\'m tired, I exercise. I don\'t eat junk food because it\'s unhealthy. However, sometimes I treat myself.',
+    vocab:[
+      {en:'wake up',az:'oyanmaq'},{en:'get up',az:'qalxmaq'},{en:'brush teeth',az:'diş fırçalamaq'},
+      {en:'shower',az:'duş almaq'},{en:'get dressed',az:'geyinmək'},{en:'have breakfast',az:'səhər yeməyi yemək'},
+      {en:'commute',az:'işə getmək'},{en:'arrive',az:'çatmaq'},{en:'start work',az:'işə başlamaq'},
+      {en:'take a break',az:'fasilə etmək'},{en:'have lunch',az:'nahar etmək'},{en:'finish work',az:'işi bitirmək'},
+      {en:'go home',az:'evə getmək'},{en:'cook dinner',az:'şam yeməyi hazırlamaq'},
+      {en:'relax',az:'rahatlıq'},{en:'watch TV',az:'TV izləmək'},{en:'read',az:'oxumaq'},
+      {en:'exercise',az:'idman etmək'},{en:'go for a walk',az:'gəzintiyə çıxmaq'},
+      {en:'meet friends',az:'dostlarla görüşmək'},{en:'go to bed',az:'yatmağa getmək'},
+      {en:'fall asleep',az:'yuxuya getmək'},{en:'alarm clock',az:'zəngli saat'},
+      {en:'schedule',az:'cədvəl'},{en:'routine',az:'rutin'},{en:'habit',az:'vərdiş'},
+      {en:'daily',az:'gündəlik'},{en:'weekly',az:'həftəlik'},{en:'monthly',az:'aylıq'},
+      {en:'morning',az:'səhər'},{en:'afternoon',az:'gündüz'},{en:'evening',az:'axşam'},{en:'night',az:'gecə'},
+      {en:'always',az:'həmişə'},{en:'usually',az:'adətən'},{en:'often',az:'tez-tez'},
+      {en:'sometimes',az:'bəzən'},{en:'rarely',az:'nadir hallarda'},{en:'never',az:'heç vaxt'},
+      {en:'productive',az:'məhsuldar'},{en:'efficient',az:'səmərəli'},{en:'balance',az:'tarazlıq'},
+      {en:'priority',az:'prioritet'},{en:'goal',az:'hədəf'},{en:'plan',az:'plan'},
+      {en:'manage',az:'idarə etmək'},{en:'organize',az:'təşkil etmək'},{en:'deadline',az:'son tarix'},
+      {en:'busy',az:'məşğul'},{en:'spare time',az:'boş vaxt'},{en:'leisure',az:'istirahət'},
+    ],
+    resources:[
+      {icon:'🎙️',name:'BBC 6 Min English',desc:'"Sleep and daily routines" epizodu',time:'15 dəq'},
+      {icon:'🃏',name:'Anki',desc:'50 rutin sözü',time:'15 dəq'},
+      {icon:'🤖',name:'Claude',desc:'Gündəlik rutinini İngiliscə anlat',time:'10 dəq'},
+      {icon:'📝',name:'British Council',desc:'Frequency adverbs tapşırıqları',time:'10 dəq'},
+      {icon:'🎬',name:'YouTube: Everyday English',desc:'Daily routine video izlə',time:'10 dəq'},
+    ],
+    days:[
+      {name:'B.e.',focus:'Frequency adverbs',tasks:['always/usually/often/sometimes','Gündəlik rutinini yaz'],res:'BBC'},
+      {name:'Ç.a.',focus:'Although / However',tasks:['5 cümlə: although istifadə et','Ziddiyyəli adətlərini izah et'],res:'Anki'},
+      {name:'Çər.',focus:'Because — səbəb',tasks:['10 cümlə: because ilə','Niyə bəzi adətlərini açıqla'],res:'Claude'},
+      {name:'C.a.',focus:'Tam gün cədvəli',tasks:['İdeal gününü İngiliscə yaz','Frequency adverbs istifadə et'],res:'British Council'},
+      {name:'Cüm.',focus:'Dinləmə',tasks:['BBC Routine podcast','Eşitdiklərini 5 cümlə ilə yaz'],res:'BBC'},
+      {name:'Şən.',focus:'Yazı: Mənim rutnim',tasks:['200 söz: "A day in my life"','Although/However/Because istifadə et'],res:'Claude'},
+      {name:'Baz.',focus:'Həftəlik test',tasks:['Frequency adverbs quiz','Connecting words tapşırığı'],res:'British Council'},
+    ]
+  },
+  {
+    n:12, color:'var(--w12)', month:3,
+    topic:'B1 Final Hazırlığı',
+    sub:'Final Review & Practice',
+    grammar:'Bütün qrammatika mövzularının təkrarı',
+    grammarDetail:'Bu həftə bütün 11 həftənin qrammatikasını birləşdiririk: zamanlar, modal fellər, passiv, şərt cümləsi, Present Perfect, Passive, Comparatives.',
+    grammarExample:'I have been studying English for 3 months. Although I was nervous, I spoke confidently. If I keep practising, I will pass the B1 test!',
+    vocab:[
+      {en:'achieve',az:'nail olmaq'},{en:'accomplish',az:'yerinə yetirmək'},{en:'succeed',az:'müvəffəq olmaq'},
+      {en:'progress',az:'irəliləyiş'},{en:'improve',az:'inkişaf etmək'},{en:'develop',az:'geliştirmek'},
+      {en:'confident',az:'əminli'},{en:'fluent',az:'axıcı'},{en:'proficient',az:'bacarıqlı'},
+      {en:'communicate',az:'ünsiyyət qurmaq'},{en:'express',az:'ifadə etmək'},{en:'explain',az:'izah etmək'},
+      {en:'describe',az:'təsvir etmək'},{en:'discuss',az:'müzakirə etmək'},{en:'argue',az:'mübahisə etmək'},
+      {en:'agree',az:'razılaşmaq'},{en:'disagree',az:'razılaşmamaq'},{en:'opinion',az:'fikir'},
+      {en:'point of view',az:'baxış açısı'},{en:'in my opinion',az:'məncə'},
+      {en:'on the other hand',az:'digər tərəfdən'},{en:'furthermore',az:'bundan əlavə'},
+      {en:'in conclusion',az:'nəticə olaraq'},{en:'therefore',az:'buna görə'},
+      {en:'nevertheless',az:'buna baxmayaraq'},{en:'whereas',az:'halbuki'},
+      {en:'review',az:'nəzərdən keçirmək'},{en:'revise',az:'təkrar etmək'},{en:'practise',az:'məşq etmək'},
+      {en:'test',az:'test'},{en:'exam',az:'imtahan'},{en:'certificate',az:'sertifikat'},
+      {en:'level',az:'səviyyə'},{en:'beginner',az:'başlanğıc'},{en:'intermediate',az:'orta'},
+      {en:'advanced',az:'qabaqcıl'},{en:'native speaker',az:'ana dili daşıyıcısı'},
+      {en:'accent',az:'aksent'},{en:'pronunciation',az:'tələffüz'},{en:'grammar',az:'qrammatika'},
+      {en:'vocabulary',az:'lüğət'},{en:'reading',az:'oxu'},{en:'writing',az:'yazı'},
+      {en:'listening',az:'dinləmə'},{en:'speaking',az:'danışıq'},{en:'skill',az:'bacarıq'},
+      {en:'target',az:'hədəf'},{en:'milestone',az:'mühüm mərhələ'},{en:'journey',az:'yolçuluq'},
+    ],
+    resources:[
+      {icon:'🎯',name:'Cambridge B1 Sample Test',desc:'Rəsmi nümunə test həll et',time:'20 dəq'},
+      {icon:'🃏',name:'Anki',desc:'Bütün 550 söz kartını gözdən keçir',time:'15 dəq'},
+      {icon:'🤖',name:'Claude',desc:'Mock B1 speaking test: 5 dəq danışıq',time:'10 dəq'},
+      {icon:'📝',name:'British Council',desc:'B1 practice test — bütün bölmələr',time:'15 dəq'},
+      {icon:'🎙️',name:'BBC 6 Min English',desc:'Sevimli epizodunu yenidən dinlə',time:'10 dəq'},
+    ],
+    days:[
+      {name:'B.e.',focus:'Zamanların tam təkrarı',tasks:['12 zaman forması — bir cədvəl yaz','British Council zaman testi'],res:'British Council'},
+      {name:'Ç.a.',focus:'Modal + Passive + Conditional',tasks:['Hər birindən 5 cümlə yaz','Claude ilə yoxla'],res:'Claude'},
+      {name:'Çər.',focus:'B1 Reading test',tasks:['Cambridge nümunə oxu bölməsi','Cavabları izah et'],res:'Cambridge'},
+      {name:'C.a.',focus:'B1 Listening test',tasks:['Cambridge nümunə dinləmə bölməsi','Nəticəni dəyərləndir'],res:'Cambridge'},
+      {name:'Cüm.',focus:'B1 Writing test',tasks:['Cambridge nümunə esse (180-200 söz)','Claude-dan feedback al'],res:'Claude'},
+      {name:'Şən.',focus:'B1 Speaking məşqi',tasks:['5 dəq Claude ilə danışıq','Bütün mövzuları əhatə et'],res:'Claude'},
+      {name:'Baz.',focus:'🏆 Yekun Qiymətləndirmə',tasks:['Tam B1 mock test həll et','Nəticəni analiz et + növbəti addım'],res:'Cambridge'},
+    ]
+  },
+];
+
+const TOTAL_DAYS = 84;
+let completedDays = JSON.parse(localStorage.getItem('engDone') || '{}');
+let currentModal = null;
+
+function save() { localStorage.setItem('engDone', JSON.stringify(completedDays)); }
+
+function updateProgress() {
+  const done = Object.values(completedDays).filter(Boolean).length;
+  const pct = Math.round((done / TOTAL_DAYS) * 100);
+  document.getElementById('doneDays').textContent = done;
+  document.getElementById('leftDays').textContent = TOTAL_DAYS - done;
+  document.getElementById('mainProgBar').style.width = pct + '%';
+  document.getElementById('pctLabel').textContent = pct + '%';
+  const circ = document.getElementById('circleProgress');
+  const total = 188.5;
+  circ.style.strokeDashoffset = total - (total * pct / 100);
+  // current week
+  let wk = '—';
+  weeks.forEach(w => {
+    const wDone = w.days.reduce((a,_,i) => a + (completedDays[`${w.n}-${i}`] ? 1 : 0), 0);
+    if (wDone < 7 && wk === '—') wk = `Həftə ${w.n}`;
+  });
+  document.getElementById('currentWeek').textContent = wk;
+}
+
+function buildRoadmap() {
+  const el = document.getElementById('roadmap');
+  let html = '';
+  let lastMonth = 0;
+  weeks.forEach(w => {
+    if (w.month !== lastMonth) {
+      lastMonth = w.month;
+      const titles = ['','Zaman Formaları — Əsas Binövrə','Cümlə Quruluşu — Dərinləşmə','B1 Hazırlığı — Möhkəmləndirmə'];
+      html += `<div class="month-header">
+        <div class="month-label">Ay ${w.month}</div>
+        <div class="month-line"></div>
+      </div>
+      <div class="month-title">${titles[w.month]}</div>`;
+    }
+    const weekDone = w.days.reduce((a,_,i) => a + (completedDays[`${w.n}-${i}`] ? 1 : 0), 0);
+    const vocabCount = w.vocab.length;
+    html += `
+    <div class="week-card" id="wcard-${w.n}" style="animation-delay:${(w.n-1)*0.05}s">
+      <div class="week-header" onclick="toggleWeek(${w.n})">
+        <div class="week-num">W${w.n}</div>
+        <div class="week-color-dot" style="background:${w.color}"></div>
+        <div class="week-topic">
+          <div class="week-topic-main">${w.topic}</div>
+          <div class="week-topic-sub">${w.sub}</div>
+        </div>
+        <div class="week-meta">
+          <div class="meta-chip">${vocabCount} söz</div>
+          <div class="meta-chip">${w.grammar.split('—')[0].trim().substring(0,18)}</div>
+        </div>
+        <div class="week-progress-mini">${weekDone}/7</div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="week-body" id="wbody-${w.n}">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(${w.n},'grammar',this)">📐 Qrammatika</button>
+          <button class="tab-btn" onclick="switchTab(${w.n},'vocab',this)">📚 Lüğət</button>
+          <button class="tab-btn" onclick="switchTab(${w.n},'resources',this)">🌐 Mənbələr</button>
+          <button class="tab-btn" onclick="switchTab(${w.n},'days',this)">📅 Günlər</button>
+        </div>
+        <div class="tab-pane active" id="tab-${w.n}-grammar">
+          <div class="grammar-block">
+            <h4>${w.grammar}</h4>
+            <p>${w.grammarDetail}</p>
+            <div class="grammar-example">${w.grammarExample}</div>
+          </div>
+        </div>
+        <div class="tab-pane" id="tab-${w.n}-vocab">
+          <div class="vocab-grid">${w.vocab.map(v=>`<div class="vocab-item"><div class="vocab-en">${v.en}</div><div class="vocab-az">${v.az}</div></div>`).join('')}</div>
+        </div>
+        <div class="tab-pane" id="tab-${w.n}-resources">
+          <div class="resource-list">${w.resources.map(r=>`<div class="resource-item"><div class="resource-icon">${r.icon}</div><div class="resource-info"><div class="resource-name">${r.name}</div><div class="resource-desc">${r.desc}</div></div><div class="resource-time">${r.time}</div></div>`).join('')}</div>
+        </div>
+        <div class="tab-pane" id="tab-${w.n}-days">
+          <div class="day-label-row">${['B.e.','Ç.a.','Çər.','C.a.','Cüm.','Şən.','Baz.'].map(d=>`<div class="day-label">${d}</div>`).join('')}</div>
+          <div class="days-grid">${w.days.map((d,i)=>{
+            const done = completedDays[`${w.n}-${i}`];
+            return `<div class="day-btn ${done?'done':''}" id="day-${w.n}-${i}" onclick="openDayModal(${w.n},${i})">
+              ${done ? `<div class="done-icon">✓</div>` : `<div class="day-n">${['M','T','W','T','F','S','S'][i]}</div><div class="day-name">${d.name}</div>`}
+            </div>`;
+          }).join('')}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  el.innerHTML = html;
+}
+
+function toggleWeek(n) {
+  const card = document.getElementById(`wcard-${n}`);
+  card.classList.toggle('expanded');
+}
+
+function switchTab(wn, tab, btn) {
+  const body = document.getElementById(`wbody-${wn}`);
+  body.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  body.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(`tab-${wn}-${tab}`).classList.add('active');
+  btn.classList.add('active');
+}
+
+function openDayModal(wn, di) {
+  const w = weeks.find(x=>x.n===wn);
+  const d = w.days[di];
+  const done = !!completedDays[`${wn}-${di}`];
+  currentModal = {wn, di};
+
+  const dayNames = ['Bazar ertəsi','Çərşənbə axşamı','Çərşənbə','Cümə axşamı','Cümə','Şənbə','Bazar'];
+  document.getElementById('mDayBadge').textContent = `Həftə ${wn} · ${dayNames[di]}`;
+  document.getElementById('mTitle').textContent = d.focus;
+  document.getElementById('mSub').textContent = w.topic + ' — ' + w.sub;
+
+  const acts = [
+    {icon:'📐', name:'Qrammatika məşqi', detail:`${w.grammar.split('—')[0].trim()} — bu günün fokusunda`, time:'15 dəq'},
+    {icon:'🃏', name:'Söz kartları (Anki)', detail:`${Math.ceil(w.vocab.length/7)} yeni söz əlavə et və əvvəlkiləri təkrar et`, time:'15 dəq'},
+    {icon:'🎧', name:`${d.res}`, detail:d.tasks[0], time:'15 dəq'},
+    {icon:'✍️', name:'Yazı / Danışıq', detail:d.tasks[1] || 'Claude ilə 5 cümlə məşq et', time:'15 dəq'},
+  ];
+
+  document.getElementById('mActivities').innerHTML = acts.map(a=>`
+    <div class="activity-item">
+      <div class="activity-icon">${a.icon}</div>
+      <div class="activity-info">
+        <div class="activity-name">${a.name}</div>
+        <div class="activity-detail">${a.detail}</div>
+      </div>
+      <div class="activity-time">${a.time}</div>
+    </div>
+  `).join('');
+
+  const btn = document.getElementById('mDoneBtn');
+  if (done) {
+    btn.textContent = '✓ Tamamlandı — Ləğv et';
+    btn.className = 'mark-done-btn done-state';
+  } else {
+    btn.textContent = '✓ Bu günü tamamlandı kimi işarələ';
+    btn.className = 'mark-done-btn';
+  }
+
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function toggleDayDone() {
+  if (!currentModal) return;
+  const {wn, di} = currentModal;
+  const key = `${wn}-${di}`;
+  completedDays[key] = !completedDays[key];
+  save();
+
+  // update day button
+  const dayEl = document.getElementById(`day-${wn}-${di}`);
+  const d = weeks.find(x=>x.n===wn).days[di];
+  if (completedDays[key]) {
+    dayEl.className = 'day-btn done';
+    dayEl.innerHTML = `<div class="done-icon">✓</div>`;
+  } else {
+    dayEl.className = 'day-btn';
+    dayEl.innerHTML = `<div class="day-n">${['M','T','W','T','F','S','S'][di]}</div><div class="day-name">${d.name}</div>`;
+  }
+
+  // update week counter
+  const w = weeks.find(x=>x.n===wn);
+  const weekDone = w.days.reduce((a,_,i) => a + (completedDays[`${w.n}-${i}`] ? 1 : 0), 0);
+  document.querySelector(`#wcard-${wn} .week-progress-mini`).textContent = `${weekDone}/7`;
+
+  const btn = document.getElementById('mDoneBtn');
+  if (completedDays[key]) {
+    btn.textContent = '✓ Tamamlandı — Ləğv et';
+    btn.className = 'mark-done-btn done-state';
+  } else {
+    btn.textContent = '✓ Bu günü tamamlandı kimi işarələ';
+    btn.className = 'mark-done-btn';
+  }
+
+  updateProgress();
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  currentModal = null;
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+buildRoadmap();
+updateProgress();
+</script>
+</body>
+</html>
